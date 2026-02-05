@@ -39,16 +39,17 @@ module.exports = {
             //     name: 'Welcome System',
             //     iconURL: member.guild.iconURL({ dynamic: true })
             // })
-            .setTitle('✨ Selamat Datang di Server!')
+            .setTitle('✨ Welcome to the Server!')
             .setDescription(
-                `Hai ${member} 👋\n\n` +
-                `Selamat datang di **${member.guild.name}**.\n` +
-                `Kami senang akhirnya kamu bergabung!\n\n` +
-                `📌 **Jangan lupa kunjungi:**\n` +
-                `⟫ <#1467956952293179616>\n` + //guidelines channel
-                `⟫ <#1467962632534495510>\n` + //self roles channel
-                `⟫ <#1467927796427784350>\n\n` //chit-chat channel
+                `Hi ${member} 👋\n\n` +
+                `Welcome to **${member.guild.name}**.\n` +
+                `We're happy to have you with us!\n\n` +
+                `📌 **Make sure to check out:**\n` +
+                `⟫ <#1467956952293179616>\n` + // guidelines channel
+                `⟫ <#1467962632534495510>\n` + // self roles channel
+                `⟫ <#1467927796427784350>\n\n` // chit-chat channel
             )
+
             .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 256 }))
             .setImage('https://cdn.discordapp.com/banners/473829086515691530/a_18ead34385fd8a4cbcf5999f0427efe5.webp?size=4096&animated=true')
             .addFields(
@@ -63,8 +64,8 @@ module.exports = {
                 //     inline: true
                 // },
                 {
-                    name: '📊 Statistik Server',
-                    value: `Member ke **${member.guild.memberCount}**`,
+                    name: '📊 Server Statistics',
+                    value: `Member count reached **${member.guild.memberCount}** with you!`,
                     inline: true
                 }
             )
