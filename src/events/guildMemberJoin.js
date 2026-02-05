@@ -1,0 +1,80 @@
+// require('dotenv').config();
+// const { EmbedBuilder } = require('discord.js');
+
+// module.exports = {
+//     name: 'guildMemberAdd',
+//     async execute(member) {
+//         const channel = member.guild.channels.cache.get(process.env.WELCOME_CHANNEL_ID);
+//         if (!channel) return;
+
+//         const embed = new EmbedBuilder()
+//             .setColor(0x00FFAA)
+//             .setTitle('🎉 Member Baru Datang!')
+//             .setDescription(`Halo ${member} 👋\nSelamat datang di **${member.guild.name}**!\n\nSemoga betah dan jangan lupa baca rules ya ✨`)
+//             .setThumbnail(member.user.displayAvatarURL({ dynamic: true }))
+//             .setImage('https://cdn.discordapp.com/banners/473829086515691530/a_18ead34385fd8a4cbcf5999f0427efe5.webp?size=4096&animated=true')
+//             .addFields(
+//                 { name: '👤 Username', value: member.user.tag, inline: true },
+//                 { name: '🆔 User ID', value: member.id, inline: true },
+//                 { name: '📅 Akun Dibuat', value: `<t:${Math.floor(member.user.createdTimestamp / 1000)}:R>`, inline: false }
+//             )
+//             .setFooter({ text: `Member ke-${member.guild.memberCount}` })
+//             .setTimestamp();
+
+//         channel.send({ embeds: [embed] });
+//     }
+// };
+require('dotenv').config();
+const { EmbedBuilder } = require('discord.js');
+
+module.exports = {
+    name: 'guildMemberAdd',
+    async execute(member) {
+        const channel = member.guild.channels.cache.get(process.env.WELCOME_CHANNEL_ID);
+        if (!channel) return;
+
+        const embed = new EmbedBuilder()
+            .setColor(0x00FFAA)
+            // .setAuthor({
+            //     name: 'Welcome System',
+            //     iconURL: member.guild.iconURL({ dynamic: true })
+            // })
+            .setTitle('✨ Selamat Datang di Server!')
+            .setDescription(
+                `Hai ${member} 👋\n\n` +
+                `Selamat datang di **${member.guild.name}**.\n` +
+                `Kami senang akhirnya kamu bergabung!\n\n` +
+                `📌 **Jangan lupa kunjungi:**\n` +
+                `⟫ <#1467956952293179616>\n` + //guidelines channel
+                `⟫ <#1467962632534495510>\n` + //self roles channel
+                `⟫ <#1467927796427784350>\n\n` //chit-chat channel
+            )
+            .setThumbnail(member.user.displayAvatarURL({ dynamic: true, size: 256 }))
+            .setImage('https://cdn.discordapp.com/banners/473829086515691530/a_18ead34385fd8a4cbcf5999f0427efe5.webp?size=4096&animated=true')
+            .addFields(
+                {
+                    name: '👤 Member',
+                    value: `<@${member.id}>`,
+                    inline: true
+                },
+                // {
+                //     name: '🕒 Akun Dibuat',
+                //     value: `<t:${Math.floor(member.user.createdTimestamp / 1000)}:R>`,
+                //     inline: true
+                // },
+                {
+                    name: '📊 Statistik Server',
+                    value: `Member ke **${member.guild.memberCount}**`,
+                    inline: true
+                }
+            )
+            .setFooter({
+                text: `${member.guild.name}`,
+                iconURL: 'https://assets-ng.maxroll.gg/sr-tools/assets/db/icons/items/socials/personalzone_medal_icon_01_30.webp'
+                // iconURL: member.guild.iconURL({ dynamic: true })
+            })
+            .setTimestamp();
+
+        channel.send({ embeds: [embed] });
+    }
+};
